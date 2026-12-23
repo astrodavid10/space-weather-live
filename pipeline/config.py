@@ -12,7 +12,7 @@ ENGINE_DIR = HERE / "engine"          # the vendored dome Engine snapshot (see e
 WORK_DIR = HERE / ".work"             # gitignored: renders, fetched events, logs
 CACHE_DIR = HERE / ".cache"           # gitignored: HAPI probes, raw responses
 
-SITE_URL = "https://astrodavid10.github.io/space-weather-live"
+SITE_URL = "https://cupola.studio/space-weather-live"
 
 USER_AGENT = "space-weather-live/%s (+https://github.com/astrodavid10/space-weather-live)" % PIPELINE_VERSION
 HEADERS = {"User-Agent": USER_AGENT}

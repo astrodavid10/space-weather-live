@@ -4,7 +4,7 @@
 // =====================================================================
 // Two tracks, one contract (sol's rule): the app knows the pipeline only
 // through these files. `data/` is found relative to the page, so the same build
-// works at astrodavid10.github.io/space-weather-live/ and on `yarn serve`.
+// works at cupola.studio/space-weather-live/ and on `yarn serve`.
 
 import type { PresetEntry } from "./bundle";
 

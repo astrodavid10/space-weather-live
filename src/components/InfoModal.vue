@@ -64,15 +64,15 @@
         </div>
 
         <p class="im-fine">
-          Created by A. David Weigel, with Alex Shepard and Emily Watson. INTUITIVE Planetarium,
-          U.S. Space &amp; Rocket Center, Huntsville, Alabama.
+          Created by A. David Weigel, Cupola Creative Labs, with Alex Shepard and Emily Watson.
+          Based on a dome show first developed at the INTUITIVE® Planetarium, U.S. Space &amp; Rocket Center.
           <template v-if="updated"><br />Data last rebuilt {{ updated }}.</template>
         </p>
 
         <div class="im-logos">
-          <a href="https://www.rocketcenter.com/INTUITIVEPlanetarium" target="_blank" rel="noopener"
-             aria-label="INTUITIVE Planetarium at the U.S. Space &amp; Rocket Center">
-            <img class="im-lockup" src="../assets/ip-ussrc.png" alt="INTUITIVE Planetarium · U.S. Space &amp; Rocket Center" />
+          <a href="https://cupolacreativelabs.io/" target="_blank" rel="noopener"
+             aria-label="Cupola Creative Labs">
+            <img class="im-lockup" src="../assets/cupola-horizontal-color-on-dark.svg" alt="Cupola Creative Labs" />
           </a>
           <p class="im-attr">
             <img src="../assets/logo_cosmicds.png" alt="" /> Interactive developed using the CosmicDS toolkit
@@ -193,7 +193,7 @@ export default defineComponent({
   padding-top: 0.8rem;
   border-top: 1px solid var(--sol-hairline);
 }
-.im-lockup { max-width: 10rem; opacity: 0.85; }
+.im-lockup { width: 13rem; margin: 0.6rem; } /* brand guide: at least 200px on screen */
 .im-attr {
   display: flex;
   align-items: center;

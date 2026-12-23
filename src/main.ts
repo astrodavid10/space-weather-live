@@ -63,7 +63,7 @@ if (boolParam("kioskStats")) {
     // Must be absolute: an empty value falls back to deriving it from the
     // current URL, which on an exhibit machine is a localhost/LAN address the
     // guest's phone cannot reach. Set this when the production URL is known.
-    kioskHomeUrl: "https://astrodavid10.github.io/space-weather-live/",
+    kioskHomeUrl: "https://cupola.studio/space-weather-live/",
   })
     .component("font-awesome-icon", FontAwesomeIcon)
     .component("transition-expand", TransitionExpand)

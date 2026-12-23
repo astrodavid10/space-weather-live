@@ -97,7 +97,7 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("from-published", help="mirror the live data tree")
     s.add_argument("--out", default="public/data")
-    s.add_argument("--site", default="https://astrodavid10.github.io/space-weather-live")
+    s.add_argument("--site", default="https://cupola.studio/space-weather-live")
     s.add_argument("--sources", default="storms,lookback")
     s.set_defaults(fn=_cmd_from_published)
 

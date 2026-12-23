@@ -2,10 +2,10 @@
 
 [![freshness](https://github.com/astrodavid10/space-weather-live/actions/workflows/freshness.yml/badge.svg)](https://github.com/astrodavid10/space-weather-live/actions/workflows/freshness.yml)
 
-**Live:** https://astrodavid10.github.io/space-weather-live/
+**Live:** https://cupola.studio/space-weather-live/
 
-The web version of the INTUITIVE Planetarium's *Earth's Dynamic Magnetosphere* dome show,
-and a sibling of [Sol](https://astrodavid10.github.io/sol-solar-viewer/). Data to Dome, Dome to Phone.
+The web version of the *Earth's Dynamic Magnetosphere* dome show,
+and a sibling of [Sol](https://cupola.studio/sol-solar-viewer/). Data to Dome, Dome to Phone.
 
 - **The shield itself** — Tsyganenko-traced field lines (gold closed, blue and orange open
   lobes), the Lin/Shue hybrid magnetopause, the Slavin & Holzer bow shock, the magnetosheath,
@@ -53,8 +53,8 @@ See `CLAUDE.md` for the conventions and footguns.
 
 ## Credits
 
-Created by A. David Weigel, with Alex Shepard and Emily Watson. INTUITIVE Planetarium,
-U.S. Space & Rocket Center, Huntsville, Alabama. Live data: NOAA SWPC. Look-back: NASA CCMC
+Created by A. David Weigel, Cupola Creative Labs, with Alex Shepard and Emily Watson. Based on a
+dome show first developed at the INTUITIVE® Planetarium, U.S. Space & Rocket Center. Live data: NOAA SWPC. Look-back: NASA CCMC
 ISWA (ACE, GFZ, Kyoto). Storms: NASA/GSFC CDAWeb OMNI. Field: Tsyganenko T89/TS05 with IGRF-14
 via geopack. Engine: WorldWide Telescope. Built on the CosmicDS data-story framework. Full,
 link-verified references in the app's About panel and `THIRD-PARTY.md`.

@@ -3,15 +3,15 @@
        44px+ circle is clickable, not just the glyph inside it. -->
   <a
     class="brand-mark"
-    href="https://www.rocketcenter.com/INTUITIVEPlanetarium"
+    href="https://cupolacreativelabs.io/"
     target="_blank"
     rel="noopener"
-    aria-label="INTUITIVE Planetarium at the U.S. Space &amp; Rocket Center"
+    aria-label="Cupola Creative Labs"
     :style="rootStyle"
   >
     <img
       class="brand-mark-img"
-      src="../assets/ip-wordmark-white.svg"
+      src="../assets/cupola-compact-color-on-dark.svg"
       alt=""
       draggable="false"
     >
@@ -22,7 +22,7 @@
 import { defineComponent, type PropType } from "vue";
 
 /**
- * Corner branding mark — links out to the INTUITIVE Planetarium site.
+ * Corner branding mark — links out to the Cupola Creative Labs site.
  *
  * Deliberately layout-agnostic: no `position: fixed` here, because this
  * component doesn't know what else shares the corner (kiosk chrome, safe-area
@@ -71,11 +71,10 @@ export default defineComponent({
   border-radius: 50%;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
-  // A faint dark halo behind the glyph. The wordmark is solid white with a
-  // transparent background, so over the bright disk (also white/yellow) it
-  // would otherwise vanish — this reads as "corner chrome" over both the
-  // starfield and the Sun without drawing a hard chip outline.
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  // The emblem is thin line art, so it sits on a dark disc to stay legible over
+  // bright imagery. Same disc as the JWST, Roman and Orion apps' corner mark.
+  background: rgba(5, 7, 15, 0.82);
+  box-shadow: 0 0 0 1px rgba(143, 219, 255, 0.28);
   transition: opacity 160ms ease;
 
   &:hover,
@@ -90,13 +89,10 @@ export default defineComponent({
 }
 
 .brand-mark-img {
-  width: 68%;
-  height: 68%;
-  // Two stacked drop-shadows fake a soft dark outline around the silhouette
-  // (a plain box-shadow can't follow the SVG's cut-out shape the way
-  // `filter: drop-shadow` does) — the image analogue of the text-shadow trick
-  // SpacecraftLabel.vue uses to keep its labels readable over the disk.
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.65));
+  // Compact symbol: the brand guide's minimum is 24px tall, and it allows no
+  // shadow or glow on the mark itself.
+  height: 62%;
+  width: auto;
   user-select: none;
 }
 </style>
