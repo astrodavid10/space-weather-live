@@ -675,7 +675,16 @@ export default defineComponent({
 
   .sol-area-stage { grid-area: stage; min-width: 0; }
   .sol-area-source, .sol-area-panel, .sol-area-stats { margin-left: var(--sol-rail-gutter); margin-right: var(--sol-rail-gutter); }
-  .sol-area-source { grid-area: source; margin-top: var(--sol-rail-gutter); }
+  // Capped so that in a short window the source list scrolls, rather than
+  // squeezing the Layers / Story / About panel below it down to nothing.
+  .sol-area-source {
+    grid-area: source;
+    margin-top: var(--sol-rail-gutter);
+    min-height: 0;
+    max-height: ~"max(37vh, 100vh - 500px)"; // escaped: less would do the sum itself
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .sol-area-panel {
     grid-area: panel;
     min-height: 0;

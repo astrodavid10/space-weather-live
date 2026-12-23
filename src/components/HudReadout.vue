@@ -81,10 +81,22 @@ export default defineComponent({
 </script>
 
 <style lang="less" scoped>
+.hud-readout { container: hud / inline-size; }
 .hr-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.35rem;
+}
+// Three across leaves each chip too narrow for label, number and dot on one
+// line in a small window or a phone, and the NUMBER was what got cut ("4...").
+// Below this width the number takes its own line under the label. A container
+// query, because the rail's width is a share of the window, not the window.
+@container hud (max-width: 480px) {
+  .hr-grid :deep(.sc-head) { flex-wrap: wrap; row-gap: 0.1rem; }
+  .hr-grid :deep(.sc-value) { order: 1; flex: 1 0 100%; }
+}
+@container hud (max-width: 300px) {
+  .hr-grid :deep(.sc-value) { font-size: 0.82rem; }
 }
 .hr-explain {
   margin: 0.45rem 0.2rem 0;
