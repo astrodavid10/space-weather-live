@@ -70,6 +70,7 @@
             :moments="moments"
             :active-moment="activeMoment"
             :kind="currentSource.kind"
+            :spacecraft="currentSource.spacecraft"
             @moment="jumpToMoment"
             @close="sheet = null"
           />
@@ -132,6 +133,7 @@
               :moments="moments"
               :active-moment="activeMoment"
               :kind="currentSource.kind"
+              :spacecraft="currentSource.spacecraft"
               @moment="jumpToMoment"
             />
             <info-modal v-else-if="railTab === 'about'" inline class="swl-flat" :updated="updatedLabel" />
@@ -295,13 +297,13 @@ export default defineComponent({
     tierText(): string { return this.tier === "NOFEED" ? "NO LIVE FEED" : this.tier; },
     badgeText(): string {
       if (this.isLive) {
-        if (live.tier === "NOFEED") { return "Last 48 h · ACE"; }
+        if (live.tier === "NOFEED") { return `Last 48 h · ${this.currentSource?.spacecraft ?? "L1"}`; }
         const age = live.observedMs ? this.agoShort(Date.now() - live.observedMs) : "";
         return `${live.source || "L1"} · ${live.tier === "LIVE" ? age + " ago" : "as of " + this.clockUT(live.observedMs)}`;
       }
       const s = this.currentSource;
       if (!s) { return this.catalogueError ? "No data" : "Loading…"; }
-      return s.kind === "lookback" ? "Last 48 h · ACE" : `${s.label} · OMNI`;
+      return s.kind === "lookback" ? `Last 48 h · ${s.spacecraft}` : `${s.label} · OMNI`;
     },
     badgeAria(): string { return `${this.tierText}: ${this.badgeText}. Change data source`; },
     storyTitle(): string { return this.currentSource?.title ?? ""; },
@@ -368,6 +370,11 @@ export default defineComponent({
     toggleSheet(id: SheetId): void { sheet.value = sheet.value === id ? null : id; },
     pickSource(key: string): void {
       if (key !== sourceKey.value) { playing.value = false; }
+      // Live shares the look-back's bundle, so nothing reloads: move to the
+      // newest frame here, or LIVE would sit over a replayed one.
+      if (key === "live" && sourceKey.value === "lookback" && frameTimes.value.length) {
+        frameT.value = frameTimes.value.length - 1;
+      }
       sourceKey.value = key;
       if (!wide.value) { sheet.value = null; }
       statsTrack("select", key);

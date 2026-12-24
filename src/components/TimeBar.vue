@@ -142,7 +142,16 @@ export default defineComponent({
       while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (t[mid] <= unix) { lo = mid; } else { hi = mid; } }
       return (100 * (lo + (unix - t[lo]) / (t[hi] - t[lo]))) / (n - 1);
     },
-    toggle(): void { this.touched = true; playing.value = !playing.value; },
+    toggle(): void {
+      this.touched = true;
+      if (playing.value) { playing.value = false; return; }
+      // Live and the look-back rest on their NEWEST frame, where there is
+      // nothing left to play: start over from the beginning of the window.
+      if (frameT.value >= this.count - 1 - 1e-3) { frameT.value = 0; }
+      playing.value = true;
+      // Playing is moving through past frames, so Live becomes a replay.
+      this.$emit("scrub");
+    },
     nextSpeed(): void { speed.value = speed.value === 1 ? 2 : speed.value === 2 ? 4 : 1; },
     onInput(e: Event): void {
       this.touched = true;

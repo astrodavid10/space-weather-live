@@ -42,6 +42,11 @@ export function shueR0(bz: number, pdyn: number): number {
   return (10.22 + 1.29 * Math.tanh(0.184 * (bz + 8.14))) * Math.pow(Math.max(pdyn, 0.05), -1 / 6.6);
 }
 
+/** "by SOLAR1", or "at L1" when the data doesn't name its spacecraft. */
+export function measuredBy(spacecraft: string): string {
+  return !spacecraft || spacecraft === "L1" ? "at L1" : `by ${spacecraft}`;
+}
+
 export type MomentKind = "shock" | "bzmin" | "symh" | "wind" | "kp" | "other";
 
 export interface KeyMoment {
@@ -67,9 +72,16 @@ function kindOf(label: string): MomentKind {
   return "other";
 }
 
-/** Parse the manifest's key_moments into dated marks; parts with no instant (durations) are skipped. */
+const HALF_YEAR_S = 183 * 86400;
+
+/**
+ * Parse the manifest's key_moments into dated marks; parts with no instant (durations) are skipped.
+ * The text carries no year. It is the window start's, except in a window that spans New Year,
+ * where a January moment belongs to the year after.
+ */
 export function parseKeyMoments(text: string, windowStartIso: string): KeyMoment[] {
-  const year = new Date(windowStartIso).getUTCFullYear();
+  const start = new Date(windowStartIso);
+  const year = start.getUTCFullYear();
   const out: KeyMoment[] = [];
   const body = text.replace(/^KEY MOMENTS:\s*/i, "");
   for (const raw of body.split("|")) {
@@ -78,7 +90,9 @@ export function parseKeyMoments(text: string, windowStartIso: string): KeyMoment
     if (!m) { continue; }
     const month = MONTHS[m[5].toLowerCase()];
     if (month == null) { continue; }
-    const unix = Date.UTC(year, month, Number(m[4]), Number(m[2]), Number(m[3])) / 1000;
+    const unixIn = (y: number) => Date.UTC(y, month, Number(m[4]), Number(m[2]), Number(m[3])) / 1000;
+    let unix = unixIn(year);
+    if (start.getTime() / 1000 - unix > HALF_YEAR_S) { unix = unixIn(year + 1); }
     const label = m[1].replace(/\s+(at|from)$/i, "").trim();
     out.push({ unix, kind: kindOf(label), label, detail: m[6].trim() });
   }
@@ -90,11 +104,30 @@ export function momentTitle(k: KeyMoment): string {
   switch (k.kind) {
   case "shock": return "Shock arrives";
   case "bzmin": return k.label.replace(/^Bz min/i, "Most southward field:");
-  case "symh": return k.label.replace(/^SYM-H min/i, "Ring current peaks: SYM-H").replace(/^Dst min/i, "Ring current peaks: Dst");
+  case "symh":
+    // Shallower than -30 nT is ordinary jitter, not a ring current building up.
+    if ((num(k.label.replace(/^SYM-H/i, "")) ?? 0) > -30) { return k.label.replace(/^(SYM-H|Dst) min/i, "Lowest $1:"); }
+    return k.label.replace(/^SYM-H min/i, "Ring current peaks: SYM-H").replace(/^Dst min/i, "Ring current peaks: Dst");
   case "wind": return k.label.replace(/^wind peaks/i, "Fastest wind:");
   case "kp": return k.label.replace(/^Kp/i, "Kp reaches");
   }
   return k.label;
+}
+
+/**
+ * The look-back's story, worded from its own peak Kp (NOAA's words for Kp: to 2 quiet, 3 unsettled,
+ * 4 active, 5 up a storm). Without a Kp moment it makes no claim about activity.
+ */
+export function lookbackStory(spacecraft: string, moments: KeyMoment[]): string {
+  const kp = num(moments.find((m) => m.kind === "kp")?.label);
+  let activity = "";
+  if (kp != null) {
+    if (kp < 2.5) { activity = ` Quiet days look like this: Kp never went above ${kp}.`; }
+    else if (kp < 3.5) { activity = ` Earth's field was a little unsettled, with Kp reaching ${kp}.`; }
+    else if (kp < 4.5) { activity = ` Earth's field was active but short of a storm, with Kp reaching ${kp}.`; }
+    else { activity = ` These days include a geomagnetic storm, with Kp reaching ${kp}.`; }
+  }
+  return `Two days of real solar wind, measured ${measuredBy(spacecraft)}.${activity} Drag the timeline to watch the field respond.`;
 }
 
 /** Split "WATCH: ..." / "PHYSICS: ..." / "IMPACT: ..." talking points. */

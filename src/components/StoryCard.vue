@@ -34,7 +34,7 @@
 <script lang="ts">
 import { PropType, defineComponent } from "vue";
 
-import { KeyMoment, momentTitle, parseTalkingPoints } from "../data/readout";
+import { KeyMoment, lookbackStory, momentTitle, parseTalkingPoints } from "../data/readout";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -46,6 +46,8 @@ export default defineComponent({
     moments: { type: Array as PropType<KeyMoment[]>, default: () => [] },
     activeMoment: { type: Number, default: -1 },
     kind: { type: String, default: "storm" },
+    /** Look-back only: who measured it. */
+    spacecraft: { type: String, default: "" },
     closable: { type: Boolean, default: false },
   },
   emits: ["moment", "close"],
@@ -53,7 +55,7 @@ export default defineComponent({
     points(): { tag: string; text: string }[] { return parseTalkingPoints(this.talkingPoints); },
     fallback(): string {
       return this.kind === "lookback"
-        ? "Two days of real solar wind, measured by ACE. Quiet days look like this; drag the timeline to watch the field breathe."
+        ? lookbackStory(this.spacecraft, this.moments)
         : "Too recent for a published overview. Replayed straight from the OMNI record, with no interpretive claims attached.";
     },
   },

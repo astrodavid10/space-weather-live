@@ -55,6 +55,6 @@ See `CLAUDE.md` for the conventions and footguns.
 
 Created by A. David Weigel, Cupola Creative Labs, with Alex Shepard and Emily Watson. Based on a
 dome show first developed at the INTUITIVE® Planetarium, U.S. Space & Rocket Center. Live data: NOAA SWPC. Look-back: NASA CCMC
-ISWA (ACE, GFZ, Kyoto). Storms: NASA/GSFC CDAWeb OMNI. Field: Tsyganenko T89/TS05 with IGRF-14
+ISWA (SOLAR-1 or ACE, GFZ, Kyoto). Storms: NASA/GSFC CDAWeb OMNI. Field: Tsyganenko T89/TS05 with IGRF-14
 via geopack. Engine: WorldWide Telescope. Built on the CosmicDS data-story framework. Full,
 link-verified references in the app's About panel and `THIRD-PARTY.md`.

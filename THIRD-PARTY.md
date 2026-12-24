@@ -57,7 +57,7 @@ transcribed from the dome show's `Engine/docs/CREDITS.html`):
 
 - **NOAA SWPC** (`services.swpc.noaa.gov`) — real-time solar wind from the
   active L1 spacecraft, Kp, Geospace Dst forecast, OVATION Prime aurora.
-- **NASA CCMC ISWA** (`iswa.gsfc.nasa.gov/hapi`) — ACE MAG + SWEPAM, GFZ Kp and
+- **NASA CCMC ISWA** (`iswa.gsfc.nasa.gov/hapi`) — the newest L1 feed (SOLAR-1, or ACE MAG + SWEPAM), GFZ Kp and
   Kyoto Dst quick-look for the 48-hour look-back.
 - **NASA/GSFC CDAWeb OMNI** 1-minute data — the five stored storms.
 - **Tsyganenko T89 / TS05, IGRF-14, geopack** — the field models the dome

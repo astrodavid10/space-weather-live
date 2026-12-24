@@ -13,7 +13,7 @@ export const CREDITS: CreditGroup[] = [
   { title: "Solar wind driving the live feed", items: [
     { name: "NOAA SWPC real-time solar wind", role: "Speed, density and magnetic field at L1. Sets the size and shape of every surface.",
       links: [{ text: "spaceweather.gov", href: "https://www.spaceweather.gov/products/solar-wind" }] },
-    { name: "SOLAR-1 spacecraft (NOAA)", role: "The spacecraft currently supplying the live feed. The readout names whichever source is active.",
+    { name: "SOLAR-1 spacecraft (NOAA)", role: "The spacecraft currently supplying the live feed, and the look-back whenever its data is the newest. The badge names whichever is in use.",
       links: [{ text: "nesdis.noaa.gov", href: "https://www.nesdis.noaa.gov/our-satellites/future-programs/swfo/space-weather-observations-l1-advance-readiness-solar-1" }] },
     { name: "Planetary K-index (Kp)", role: "Global disturbance level. Sets the aurora oval's size and the T89 activity level.",
       links: [{ text: "spaceweather.gov", href: "https://www.spaceweather.gov/products/planetary-k-index" }] },
@@ -73,7 +73,7 @@ export const CREDITS: CreditGroup[] = [
         { text: "Weigel et al. 2021", href: "https://doi.org/10.1029/2021JA029534" }] },
     { name: "CCMC ISWA", role: "The 48-hour look-back. OMNI lags by weeks, so recent days come from here.",
       links: [{ text: "iswa.ccmc.gsfc.nasa.gov", href: "https://iswa.ccmc.gsfc.nasa.gov/app/" }] },
-    { name: "ACE spacecraft · MAG and SWEPAM", role: "The field and plasma measurements behind the look-back.",
+    { name: "ACE spacecraft · MAG and SWEPAM", role: "The other source of field and plasma measurements for the look-back, used when its data is the newest.",
       links: [{ text: "science.nasa.gov", href: "https://science.nasa.gov/mission/ace/" },
         { text: "Smith et al. 1998", href: "https://doi.org/10.1023/A:1005092216668" },
         { text: "McComas et al. 1998", href: "https://doi.org/10.1023/A:1005040232597" }] },
@@ -99,10 +99,10 @@ export const STORM_REFERENCES: Record<string, { why: string; links: CreditLink[]
     links: [] },
 };
 
-/** The dome panel's one-paragraph credits footer, verbatim. */
+/** The dome panel's one-paragraph credits footer; only the look-back's spacecraft differs, because it changes. */
 export const CREDITS_SUMMARY =
   "Live wind, Kp and forecast Dst: NOAA SWPC (active L1 spacecraft). Live aurora: OVATION Prime. " +
-  "Last 48 h: CCMC ISWA (ACE, GFZ, Kyoto). Storms: NASA/GSFC CDAWeb OMNI. Field: Tsyganenko T89 / T96 / TS05 " +
+  "Last 48 h: CCMC ISWA (SOLAR-1 or ACE, GFZ, Kyoto). Storms: NASA/GSFC CDAWeb OMNI. Field: Tsyganenko T89 / T96 / TS05 " +
   "with IGRF-14 through geopack. Magnetopause: Lin et al. 2010 shape on a subsolar distance blended to Shue et al. " +
   "1998 outside Lin's range. Bow shock: Slavin and Holzer with the Farris and Russell standoff. Ring current: " +
   "Dessler-Parker-Sckopke (energy measured, radial shape drawn). Plasmapause: Carpenter and Anderson 1992. " +

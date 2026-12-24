@@ -7,6 +7,7 @@
 // works at cupola.studio/space-weather-live/ and on `yarn serve`.
 
 import type { PresetEntry } from "./bundle";
+import { measuredBy } from "./readout";
 
 export type SourceStatus = "ok" | "degraded" | "stale" | "absent";
 
@@ -48,6 +49,8 @@ export interface SourceRow {
   version: number;
   /** Look-back only. */
   dataEndIso?: string;
+  /** Look-back only: the L1 spacecraft that measured it, verbatim from the data ("SOLAR1", "ACE"), or "L1". */
+  spacecraft?: string;
   generatedIso?: string;
   status?: SourceStatus;
   note?: string;
@@ -68,7 +71,15 @@ interface LookbackFile {
   window: { start: string; stop: string };
   data_end_iso: string; generated_iso: string; note?: string;
   provenance?: { key_moments?: string };
+  /** `spacecraft` is a bare name in the hand-published bundle, an object from the scheduled job. */
+  feed?: { spacecraft?: string | { source?: string } | null };
   presets: Partial<Record<PresetName, PresetEntry>>;
+}
+
+/** Each rebuild takes whichever L1 feed is newest, so the name must come from the data, never from here. */
+function spacecraftOf(lb: LookbackFile): string {
+  const sc = lb.feed?.spacecraft;
+  return (typeof sc === "string" ? sc : sc?.source) || "L1";
 }
 
 export function dataBaseUrl(): URL {
@@ -99,12 +110,13 @@ export async function loadCatalogue(signal?: AbortSignal): Promise<Catalogue> {
       const lbBase = new URL("lookback/", base);
       const v = lbEntry.generated_unix ?? index.generated_unix;
       const lb = await getJson<LookbackFile>(new URL(`index.json?v=${v}`, lbBase), signal);
+      const spacecraft = spacecraftOf(lb);
       sources.push({
         key: "lookback", kind: "lookback", eventId: lb.event_id, label: "Last 48 hours",
-        title: lb.title, why: "Real solar wind measured by ACE, rebuilt every 6 hours",
+        title: lb.title, why: `Real solar wind measured ${measuredBy(spacecraft)}, rebuilt every 6 hours`,
         window: lb.window, model: lb.model, keyMoments: lb.provenance?.key_moments ?? "",
         talkingPoints: [], presets: lb.presets, base: lbBase, version: v,
-        dataEndIso: lb.data_end_iso, generatedIso: lb.generated_iso, status: lbEntry.status, note: lb.note,
+        dataEndIso: lb.data_end_iso, spacecraft, generatedIso: lb.generated_iso, status: lbEntry.status, note: lb.note,
       });
     } catch (err) {
       console.warn("[index] look-back unavailable:", err);

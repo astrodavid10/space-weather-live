@@ -35,7 +35,8 @@ import { ThreeStage, createThreeStage } from "../three/stage";
 import { installHiDpiCanvas } from "../wwt/wwt-hacks";
 import { installSunGestures, type SunGestures } from "../wwt/gestures";
 import {
-  CameraPreset, StageHost, cameraInfo, earthWorld, goToPreset, initMagnetoStage, refitFraming, sunDirWorld,
+  CameraPreset, StageHost, cameraInfo, earthWorld, goToPreset, initMagnetoStage, refitFraming, setStageEpoch,
+  sunDirWorld,
 } from "../wwt/magnetoStage";
 import {
   attractDrift, camera, cameraToken, frameT, frameTimes, getAppHandle, hud, layers, loadState, playing,
@@ -249,6 +250,7 @@ export default defineComponent({
       const pending = consumePendingTime();
       const last = bundle.times.length - 1;
       const start = pending != null ? frameForUnix(bundle.times, pending) : (this.loop ? 0 : last);
+      setStageEpoch(new Date(this.unixAt(bundle.times, start) * 1000));
       this.rt.localT = start;
       this.rt.published = start;
       frameT.value = start;

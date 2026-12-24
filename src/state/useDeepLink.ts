@@ -65,7 +65,9 @@ function readOnce(): void {
 function query(): string {
   const p = queryParams();
   OWNED.forEach((k) => p.delete(k));
-  if (sourceKey.value && sourceKey.value !== "lookback") { p.set("src", sourceKey.value); }
+  // No src opens Live, so Live is the one that may be left out: a look-back link
+  // without its src used to reopen as LIVE over an old frame.
+  if (sourceKey.value && sourceKey.value !== "live") { p.set("src", sourceKey.value); }
   if (frameTimes.value.length && sourceKey.value !== "live") {
     p.set("t", new Date(sceneUnix.value * 1000).toISOString().slice(0, 16) + "Z");
   }

@@ -31,7 +31,7 @@
 //    viewCamera.angle; every writer here keeps angle = 0, so the formulas above
 //    hold at every zoom (verified in setupMatricesSolarSystem).
 
-import { EngineSetting, Planets, WWTControl } from "@wwtelescope/engine";
+import { EngineSetting, Planets, SpaceTimeController, WWTControl } from "@wwtelescope/engine";
 
 import { WWT_EARTH_RADIUS_AU } from "../three/frame";
 
@@ -359,6 +359,31 @@ export function cameraInfo(): { latDeg: number; lngDeg: number; zoom: number; di
   if (!ctx) { return { latDeg: 0, lngDeg: 0, zoom: 0, distanceRe: 0 }; }
   const cam = ctx.viewCamera;
   return { latDeg: cam.lat, lngDeg: cam.lng, zoom: cam.zoom, distanceRe: cameraDistanceRe() };
+}
+
+/**
+ * Jump WWT's clock to another epoch and carry the camera round with the Sun.
+ *
+ * Presets are aimed relative to the Sun, but the camera itself is fixed to the
+ * stars: jumping from December to a May storm moved the Sun 139 deg and left
+ * "Head-on" looking at a flank. The Sun moves in the ecliptic, i.e. about NORTH,
+ * so adding its change in longitude to both cameras preserves the view exactly
+ * (preset, guest orbit, roll and any flight in progress).
+ */
+export function setStageEpoch(when: Date): void {
+  const before = latLngFor(sunDirWorld()).lngDeg;
+  SpaceTimeController.set_now(when);
+  // Now, not next frame: the new Sun direction is needed to turn the camera.
+  planets.updatePlanetLocations(true);
+  const delta = latLngFor(sunDirWorld()).lngDeg - before;
+  const ctx = rc();
+  if (!ctx || !Number.isFinite(delta)) { return; }
+  // Keep the target in +-180 and shift both by the same amount, so easing
+  // between the two never takes the long way round.
+  const lng = ctx.targetCamera.lng + delta;
+  const shift = delta - 360 * Math.round(lng / 360);
+  ctx.targetCamera.lng += shift;
+  ctx.viewCamera.lng += shift;
 }
 
 /** Distance scale a feature of `re` Earth radii needs to fit (unused by presets; for the fit tests). */
