@@ -1,0 +1,1171 @@
+{
+ "event_id": "lookback-20261224-20261226",
+ "title": "Last 2 days - 2026-12-24 to 2026-12-26 (look-back)",
+ "preset": {
+  "name": "mobile",
+  "keyframes": 60,
+  "keep_lines": 72,
+  "keep_line_verts": 32,
+  "shell_ring_stride": 2,
+  "shell_phi_stride": 2,
+  "keep_wind": 1200,
+  "keep_ring": 1000,
+  "keep_plasma": 800,
+  "keep_aurora": 2760,
+  "aurora_keyframes": 24,
+  "keep_imf_lines": 18,
+  "keep_imf_verts": 48,
+  "layers": [
+   "FieldLines",
+   "MagnetopauseShell",
+   "BowShockShell",
+   "RingCurrent",
+   "Plasmasphere",
+   "IMFLines",
+   "WindParticles",
+   "AuroraOval"
+  ]
+ },
+ "units": {
+  "length": "earth_radii",
+  "re_km": 6371.0,
+  "frame": "J2000 geocentric equatorial (+Z north celestial pole, +X vernal equinox) - the same axes as WWT's sky frame",
+  "note": "Earth is at the origin. Positions dequantise as p = pos_lo + pos/65535 * (pos_hi - pos_lo)."
+ },
+ "keyframes": {
+  "count": 57,
+  "playback_s": [
+   0.0,
+   1.6,
+   3.2,
+   4.8,
+   6.4,
+   8.0,
+   9.6,
+   11.2,
+   12.0,
+   12.8,
+   14.4,
+   16.0,
+   17.6,
+   19.2,
+   20.8,
+   22.4,
+   24.0,
+   25.6,
+   27.2,
+   36.0,
+   48.0,
+   60.8,
+   72.8,
+   84.8,
+   96.8,
+   108.8,
+   109.6,
+   111.2,
+   112.8,
+   114.4,
+   116.0,
+   117.6,
+   119.2,
+   120.8,
+   122.4,
+   124.0,
+   125.6,
+   127.2,
+   128.8,
+   130.4,
+   132.0,
+   132.8,
+   133.6,
+   135.2,
+   136.8,
+   138.4,
+   140.0,
+   141.6,
+   143.2,
+   144.8,
+   156.8,
+   168.8,
+   181.6,
+   193.6,
+   205.6,
+   217.6,
+   229.6
+  ],
+  "epoch": [
+   "2026-12-24T12:45:00Z",
+   "2026-12-24T13:05:00Z",
+   "2026-12-24T13:25:00Z",
+   "2026-12-24T13:45:00Z",
+   "2026-12-24T14:05:00Z",
+   "2026-12-24T14:25:00Z",
+   "2026-12-24T14:45:00Z",
+   "2026-12-24T15:05:00Z",
+   "2026-12-24T15:15:00Z",
+   "2026-12-24T15:25:00Z",
+   "2026-12-24T15:45:00Z",
+   "2026-12-24T16:05:00Z",
+   "2026-12-24T16:25:00Z",
+   "2026-12-24T16:45:00Z",
+   "2026-12-24T17:05:00Z",
+   "2026-12-24T17:25:00Z",
+   "2026-12-24T17:45:00Z",
+   "2026-12-24T18:05:00Z",
+   "2026-12-24T18:25:00Z",
+   "2026-12-24T20:15:00Z",
+   "2026-12-24T22:45:00Z",
+   "2026-12-25T01:25:00Z",
+   "2026-12-25T03:55:00Z",
+   "2026-12-25T06:25:00Z",
+   "2026-12-25T08:55:00Z",
+   "2026-12-25T11:25:00Z",
+   "2026-12-25T11:35:00Z",
+   "2026-12-25T11:55:00Z",
+   "2026-12-25T12:15:00Z",
+   "2026-12-25T12:35:00Z",
+   "2026-12-25T12:55:00Z",
+   "2026-12-25T13:15:00Z",
+   "2026-12-25T13:35:00Z",
+   "2026-12-25T13:55:00Z",
+   "2026-12-25T14:15:00Z",
+   "2026-12-25T14:35:00Z",
+   "2026-12-25T14:55:00Z",
+   "2026-12-25T15:15:00Z",
+   "2026-12-25T15:35:00Z",
+   "2026-12-25T15:55:00Z",
+   "2026-12-25T16:15:00Z",
+   "2026-12-25T16:25:00Z",
+   "2026-12-25T16:35:00Z",
+   "2026-12-25T16:55:00Z",
+   "2026-12-25T17:15:00Z",
+   "2026-12-25T17:35:00Z",
+   "2026-12-25T17:55:00Z",
+   "2026-12-25T18:15:00Z",
+   "2026-12-25T18:35:00Z",
+   "2026-12-25T18:55:00Z",
+   "2026-12-25T21:25:00Z",
+   "2026-12-25T23:55:00Z",
+   "2026-12-26T02:35:00Z",
+   "2026-12-26T05:05:00Z",
+   "2026-12-26T07:35:00Z",
+   "2026-12-26T10:05:00Z",
+   "2026-12-26T12:35:00Z"
+  ],
+  "hud": [
+   "Wind 645 km/s|Bz -3.0 nT|n 4.9 /cc|Kp 4.7|2026-12-24 12:45 UT|SOLAR1 - REPLAY",
+   "Wind 670 km/s|Bz -2.0 nT|n 4.7 /cc|Kp 4.7|2026-12-24 13:05 UT|SOLAR1 - REPLAY",
+   "Wind 625 km/s|Bz +0.9 nT|n 4.8 /cc|Kp 4.7|2026-12-24 13:25 UT|SOLAR1 - REPLAY",
+   "Wind 617 km/s|Bz -7.7 nT|n 6.2 /cc|Kp 4.7|2026-12-24 13:45 UT|SOLAR1 - REPLAY",
+   "Wind 595 km/s|Bz +2.8 nT|n 4.9 /cc|Kp 4.7|2026-12-24 14:05 UT|SOLAR1 - REPLAY",
+   "Wind 602 km/s|Bz -2.4 nT|n 5.5 /cc|Kp 4.7|2026-12-24 14:25 UT|SOLAR1 - REPLAY",
+   "Wind 598 km/s|Bz -0.1 nT|n 5.1 /cc|Kp 4.7|2026-12-24 14:45 UT|SOLAR1 - REPLAY",
+   "Wind 576 km/s|Bz -1.6 nT|n 5.5 /cc|Kp 5.3|2026-12-24 15:05 UT|SOLAR1 - REPLAY",
+   "Wind 570 km/s|Bz +0.3 nT|n 5.8 /cc|Kp 5.3|2026-12-24 15:15 UT|SOLAR1 - REPLAY",
+   "Wind 579 km/s|Bz +4.3 nT|n 6.1 /cc|Kp 5.3|2026-12-24 15:25 UT|SOLAR1 - REPLAY",
+   "Wind 589 km/s|Bz -6.6 nT|n 5.5 /cc|Kp 5.3|2026-12-24 15:45 UT|SOLAR1 - REPLAY",
+   "Wind 610 km/s|Bz -3.8 nT|n 5.4 /cc|Kp 5.3|2026-12-24 16:05 UT|SOLAR1 - REPLAY",
+   "Wind 556 km/s|Bz +0.9 nT|n 5.2 /cc|Kp 5.3|2026-12-24 16:25 UT|SOLAR1 - REPLAY",
+   "Wind 660 km/s|Bz -5.3 nT|n 8.5 /cc|Kp 5.3|2026-12-24 16:45 UT|SOLAR1 - REPLAY",
+   "Wind 610 km/s|Bz -9.4 nT|n 6.2 /cc|Kp 5.3|2026-12-24 17:05 UT|SOLAR1 - REPLAY",
+   "Wind 582 km/s|Bz -6.2 nT|n 6.6 /cc|Kp 5.3|2026-12-24 17:25 UT|SOLAR1 - REPLAY",
+   "Wind 582 km/s|Bz -0.0 nT|n 6.3 /cc|Kp 5.3|2026-12-24 17:45 UT|SOLAR1 - REPLAY",
+   "Wind 577 km/s|Bz -3.2 nT|n 6.7 /cc|Kp 5.0|2026-12-24 18:05 UT|SOLAR1 - REPLAY",
+   "Wind 563 km/s|Bz -0.4 nT|n 6.6 /cc|Kp 5.0|2026-12-24 18:25 UT|SOLAR1 - REPLAY",
+   "Wind 626 km/s|Bz -0.2 nT|n 2.3 /cc|Kp 5.0|2026-12-24 20:15 UT|SOLAR1 - REPLAY",
+   "Wind 658 km/s|Bz -1.9 nT|n 2.7 /cc|Kp 3.3|2026-12-24 22:45 UT|SOLAR1 - REPLAY",
+   "Wind 630 km/s|Bz +1.6 nT|n 2.4 /cc|Kp 3.3|2026-12-25 01:25 UT|SOLAR1 - REPLAY",
+   "Wind 626 km/s|Bz +1.9 nT|n 2.2 /cc|Kp 3.0|2026-12-25 03:55 UT|SOLAR1 - REPLAY",
+   "Wind 598 km/s|Bz -2.7 nT|n 2.2 /cc|Kp 3.0|2026-12-25 06:25 UT|SOLAR1 - REPLAY",
+   "Wind 580 km/s|Bz +2.2 nT|n 1.6 /cc|Kp 3.0|2026-12-25 08:55 UT|SOLAR1 - REPLAY",
+   "Wind 596 km/s|Bz -1.1 nT|n 1.6 /cc|Kp 2.7|2026-12-25 11:25 UT|SOLAR1 - REPLAY",
+   "Wind 608 km/s|Bz +0.1 nT|n 1.8 /cc|Kp 2.7|2026-12-25 11:35 UT|SOLAR1 - REPLAY",
+   "Wind 612 km/s|Bz +0.3 nT|n 1.4 /cc|Kp 2.7|2026-12-25 11:55 UT|SOLAR1 - REPLAY",
+   "Wind 604 km/s|Bz -2.3 nT|n 1.2 /cc|Kp 2.7|2026-12-25 12:15 UT|SOLAR1 - REPLAY",
+   "Wind 598 km/s|Bz -3.7 nT|n 1.3 /cc|Kp 2.7|2026-12-25 12:35 UT|SOLAR1 - REPLAY",
+   "Wind 604 km/s|Bz +0.7 nT|n 1.4 /cc|Kp 2.7|2026-12-25 12:55 UT|SOLAR1 - REPLAY",
+   "Wind 584 km/s|Bz -0.5 nT|n 1.3 /cc|Kp 2.7|2026-12-25 13:15 UT|SOLAR1 - REPLAY",
+   "Wind 597 km/s|Bz +1.9 nT|n 1.1 /cc|Kp 2.7|2026-12-25 13:35 UT|SOLAR1 - REPLAY",
+   "Wind 588 km/s|Bz +1.9 nT|n 1.2 /cc|Kp 2.7|2026-12-25 13:55 UT|SOLAR1 - REPLAY",
+   "Wind 599 km/s|Bz -0.6 nT|n 1.1 /cc|Kp 2.7|2026-12-25 14:15 UT|SOLAR1 - REPLAY",
+   "Wind 586 km/s|Bz -1.3 nT|n 1.1 /cc|Kp 2.7|2026-12-25 14:35 UT|SOLAR1 - REPLAY",
+   "Wind 588 km/s|Bz -2.6 nT|n 1.0 /cc|Kp 2.7|2026-12-25 14:55 UT|SOLAR1 - REPLAY",
+   "Wind 586 km/s|Bz +0.2 nT|n 1.0 /cc|Kp 2.3|2026-12-25 15:15 UT|SOLAR1 - REPLAY",
+   "Wind 576 km/s|Bz +1.5 nT|n 1.0 /cc|Kp 2.3|2026-12-25 15:35 UT|SOLAR1 - REPLAY",
+   "Wind 571 km/s|Bz +0.5 nT|n 1.0 /cc|Kp 2.3|2026-12-25 15:55 UT|SOLAR1 - REPLAY",
+   "Wind 582 km/s|Bz -1.1 nT|n 1.4 /cc|Kp 2.3|2026-12-25 16:15 UT|SOLAR1 - REPLAY",
+   "Wind 590 km/s|Bz +0.5 nT|n 1.3 /cc|Kp 2.3|2026-12-25 16:25 UT|SOLAR1 - REPLAY",
+   "Wind 596 km/s|Bz -0.3 nT|n 1.3 /cc|Kp 2.3|2026-12-25 16:35 UT|SOLAR1 - REPLAY",
+   "Wind 612 km/s|Bz -0.7 nT|n 1.6 /cc|Kp 2.3|2026-12-25 16:55 UT|SOLAR1 - REPLAY",
+   "Wind 599 km/s|Bz +0.4 nT|n 1.7 /cc|Kp 2.3|2026-12-25 17:15 UT|SOLAR1 - REPLAY",
+   "Wind 565 km/s|Bz +0.1 nT|n 1.0 /cc|Kp 2.3|2026-12-25 17:35 UT|SOLAR1 - REPLAY",
+   "Wind 571 km/s|Bz +1.4 nT|n 1.2 /cc|Kp 2.3|2026-12-25 17:55 UT|SOLAR1 - REPLAY",
+   "Wind 589 km/s|Bz +1.6 nT|n 1.4 /cc|Kp 2.3|2026-12-25 18:15 UT|SOLAR1 - REPLAY",
+   "Wind 597 km/s|Bz +1.6 nT|n 1.3 /cc|Kp 2.3|2026-12-25 18:35 UT|SOLAR1 - REPLAY",
+   "Wind 585 km/s|Bz -0.9 nT|n 1.6 /cc|Kp 2.3|2026-12-25 18:55 UT|SOLAR1 - REPLAY",
+   "Wind 588 km/s|Bz -1.5 nT|n 1.0 /cc|Kp 3.0|2026-12-25 21:25 UT|SOLAR1 - REPLAY",
+   "Wind 559 km/s|Bz +0.2 nT|n 1.4 /cc|Kp 3.0|2026-12-25 23:55 UT|SOLAR1 - REPLAY",
+   "Wind 507 km/s|Bz -0.3 nT|n 1.0 /cc|Kp 0.7|2026-12-26 02:35 UT|SOLAR1 - REPLAY",
+   "Wind 476 km/s|Bz -1.5 nT|n 0.9 /cc|Kp 1.0|2026-12-26 05:05 UT|SOLAR1 - REPLAY",
+   "Wind 450 km/s|Bz +0.2 nT|n 1.3 /cc|Kp 1.0|2026-12-26 07:35 UT|SOLAR1 - REPLAY",
+   "Wind 451 km/s|Bz +0.7 nT|n 1.7 /cc|Kp 1.0|2026-12-26 10:05 UT|SOLAR1 - REPLAY",
+   "Wind 424 km/s|Bz -1.3 nT|n 1.4 /cc|Kp 1.0|2026-12-26 12:35 UT|SOLAR1 - REPLAY"
+  ]
+ },
+ "source": {
+  "step_min": 10.0,
+  "window": {
+   "start": "2026-12-24T12:45:00Z",
+   "stop": "2026-12-26T12:35:00Z"
+  },
+  "model": "t89",
+  "n_steps_original": 288,
+  "plan_digest": "ea36195da096d176f558cb5b108f4c0b97354bdd",
+  "built_from": "/home/runner/work/space-weather-live/space-weather-live/pipeline/.work/Renders/lookback"
+ },
+ "provenance": {
+  "physics_version": 7,
+  "physics_tag": "lin2010-hybrid-aberrated-shocked-imf-drawnclip2d-seedsafe",
+  "magnetopause": "Lin et al. 2010 (doi:10.1029/2009JA014235) 3-D surface - cusp indentations, dipole-tilt and dawn-dusk asymmetry - on a subsolar distance blended C2 to Shue et al. 1998 outside Lin's fitted box (Bz -15..+5 nT, Pd 1..16 nPa), where Lin's inputs are clamped",
+  "bow_shock": "Slavin & Holzer 1981 conic, Farris & Russell 1994 standoff, ratio bounded at BS_RATIO_MAX, radius scaled per azimuth by the magnetopause's own shape so the sheath cannot invert",
+  "aberration": "applied to the magnetopause evaluation and the wind's upstream direction only - Tsyganenko field lines stay in plain GSM, the frame they are fitted in",
+  "aurora": "Modeled auroral oval - Kp 5.33 (statistical Kp model, not an observation)",
+  "key_moments": "KEY MOMENTS: Bz min -9 nT at 17:05 UT 24 Dec | wind peaks 670 km/s 13:05 UT 24 Dec | Kp 5.33 from 15:05 UT 24 Dec | Dst min -36 nT at 17:05 UT 24 Dec",
+  "talking_points": [],
+  "decimation": "Every layer is SUBSAMPLED for the web, never resampled: vertices are a strict subset of the rendered ones. Densities are therefore lower than the physics produced, and should be described as a subsample rather than as the modelled density.",
+  "occluded_points": "Dot layers drop points that never leave 1 R_E: they sit inside Earth and are occluded in any renderer that draws it. Measured on Gannon: the Plasmasphere layer fills a solid ball from the geocentre outward, so 57% of its dots were in that category at the storm peak. Per-layer counts are in layers[].occluded_dropped.",
+  "field_pulses": "Not shipped. Beads gliding along +B are reconstructed in the shader from the FieldLines vertices they ride on.",
+  "surfaces": "MagnetopauseShell, BowShockShell, RingCurrent and Plasmasphere are triangulated surfaces (kind 'mesh', a faces block per layer, color0 = the dome's holder colour). The ring current is a torus whose strength is the measured SYM-H energy but whose radius is climatology; the plasmasphere radius IS the measurement (Carpenter & Anderson 1992).",
+  "credits": "Engine/docs/CREDITS.html carries the full reference list with DOIs."
+ },
+ "schema": 1,
+ "binary": "lookback-20261224-20261226.bin",
+ "binary_bytes": 4454936,
+ "layers": [
+  {
+   "name": "FieldLines",
+   "kind": "lines",
+   "count": 2304,
+   "keyframes": 57,
+   "pos_lo": [
+    -27.539684295654297,
+    -11.630904197692871,
+    -14.816988945007324
+   ],
+   "pos_hi": [
+    25.54372787475586,
+    60.022438049316406,
+    35.09935760498047
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 0,
+     "length": 787968,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      2304,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 787968,
+     "length": 131328,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      2304
+     ]
+    },
+    "color0": {
+     "offset": 919296,
+     "length": 6912,
+     "dtype": "uint8",
+     "shape": [
+      2304,
+      3
+     ]
+    },
+    "lum": {
+     "offset": 926208,
+     "length": 131328,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      2304
+     ]
+    },
+    "line_starts": {
+     "offset": 1057536,
+     "length": 288,
+     "dtype": "uint32",
+     "shape": [
+      72
+     ]
+    },
+    "line_lengths": {
+     "offset": 1057824,
+     "length": 288,
+     "dtype": "uint32",
+     "shape": [
+      72
+     ]
+    }
+   },
+   "n_lines": 72,
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "MagnetopauseShell",
+   "kind": "mesh",
+   "count": 1046,
+   "keyframes": 57,
+   "pos_lo": [
+    -44.39161682128906,
+    -12.552154541015625,
+    -17.506668090820312
+   ],
+   "pos_hi": [
+    26.307958602905273,
+    203.5499267578125,
+    107.04859924316406
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 1058112,
+     "length": 357732,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      1046,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 1415844,
+     "length": 59622,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1046
+     ]
+    },
+    "color0": {
+     "offset": 1475468,
+     "length": 3138,
+     "dtype": "uint8",
+     "shape": [
+      1046,
+      3
+     ]
+    },
+    "faces": {
+     "offset": 1478608,
+     "length": 12528,
+     "dtype": "uint16",
+     "shape": [
+      2088,
+      3
+     ]
+    }
+   },
+   "n_faces": 2088,
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "BowShockShell",
+   "kind": "mesh",
+   "count": 1046,
+   "keyframes": 57,
+   "pos_lo": [
+    -94.65637969970703,
+    -19.9777889251709,
+    -41.70692443847656
+   ],
+   "pos_hi": [
+    67.27743530273438,
+    240.03855895996094,
+    151.67271423339844
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 1491136,
+     "length": 357732,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      1046,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 1848868,
+     "length": 59622,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1046
+     ]
+    },
+    "color0": {
+     "offset": 1908492,
+     "length": 3138,
+     "dtype": "uint8",
+     "shape": [
+      1046,
+      3
+     ]
+    },
+    "faces": {
+     "offset": 1911632,
+     "length": 12528,
+     "dtype": "uint16",
+     "shape": [
+      2088,
+      3
+     ]
+    }
+   },
+   "n_faces": 2088,
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "RingCurrent",
+   "kind": "mesh",
+   "count": 1500,
+   "keyframes": 57,
+   "pos_lo": [
+    -5.294557094573975,
+    -5.34914493560791,
+    -1.410067081451416
+   ],
+   "pos_hi": [
+    5.294557094573975,
+    5.34914493560791,
+    1.410067081451416
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 1924160,
+     "length": 513000,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      1500,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 2437160,
+     "length": 85500,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1500
+     ]
+    },
+    "color0": {
+     "offset": 2522660,
+     "length": 4500,
+     "dtype": "uint8",
+     "shape": [
+      1500,
+      3
+     ]
+    },
+    "faces": {
+     "offset": 2527160,
+     "length": 18000,
+     "dtype": "uint16",
+     "shape": [
+      3000,
+      3
+     ]
+    }
+   },
+   "n_faces": 3000,
+   "source_lattice": [
+    120,
+    50
+   ],
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "Plasmasphere",
+   "kind": "mesh",
+   "count": 1025,
+   "keyframes": 57,
+   "pos_lo": [
+    -4.187442779541016,
+    -4.2158989906311035,
+    -1.9963738918304443
+   ],
+   "pos_hi": [
+    4.214040279388428,
+    4.191497802734375,
+    1.9918946027755737
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 2545160,
+     "length": 350550,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      1025,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 2895712,
+     "length": 58425,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1025
+     ]
+    },
+    "color0": {
+     "offset": 2954140,
+     "length": 3075,
+     "dtype": "uint8",
+     "shape": [
+      1025,
+      3
+     ]
+    },
+    "faces": {
+     "offset": 2957216,
+     "length": 12000,
+     "dtype": "uint16",
+     "shape": [
+      2000,
+      3
+     ]
+    }
+   },
+   "n_faces": 2000,
+   "source_lattice": [
+    50,
+    80
+   ],
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "IMFLines",
+   "kind": "lines",
+   "count": 864,
+   "keyframes": 57,
+   "pos_lo": [
+    -36.2257080078125,
+    -46.78042221069336,
+    -33.13363265991211
+   ],
+   "pos_hi": [
+    31.428226470947266,
+    98.97224426269531,
+    63.666690826416016
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 2969216,
+     "length": 295488,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      864,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 3264704,
+     "length": 49248,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      864
+     ]
+    },
+    "color0": {
+     "offset": 3313952,
+     "length": 2592,
+     "dtype": "uint8",
+     "shape": [
+      864,
+      3
+     ]
+    },
+    "lum": {
+     "offset": 3316544,
+     "length": 49248,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      864
+     ]
+    },
+    "line_starts": {
+     "offset": 3365792,
+     "length": 72,
+     "dtype": "uint32",
+     "shape": [
+      18
+     ]
+    },
+    "line_lengths": {
+     "offset": 3365864,
+     "length": 72,
+     "dtype": "uint32",
+     "shape": [
+      18
+     ]
+    }
+   },
+   "n_lines": 18,
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "WindParticles",
+   "kind": "dots",
+   "count": 1200,
+   "keyframes": 57,
+   "pos_lo": [
+    -54.71016311645508,
+    -233.42062377929688,
+    -127.01039123535156
+   ],
+   "pos_hi": [
+    51.87488555908203,
+    251.74520874023438,
+    135.77691650390625
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 3365936,
+     "length": 410400,
+     "dtype": "uint16",
+     "shape": [
+      57,
+      1200,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 3776336,
+     "length": 68400,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1200
+     ]
+    },
+    "color0": {
+     "offset": 3844736,
+     "length": 3600,
+     "dtype": "uint8",
+     "shape": [
+      1200,
+      3
+     ]
+    },
+    "lum": {
+     "offset": 3848336,
+     "length": 68400,
+     "dtype": "uint8",
+     "shape": [
+      57,
+      1200
+     ]
+    }
+   },
+   "keyframe_map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "AuroraOval",
+   "kind": "dots",
+   "count": 2760,
+   "keyframes": 24,
+   "pos_lo": [
+    -0.7231460213661194,
+    -0.7212483882904053,
+    -1.0149946212768555
+   ],
+   "pos_hi": [
+    0.723131000995636,
+    0.721278727054596,
+    1.0149946212768555
+   ],
+   "blocks": {
+    "pos": {
+     "offset": 3916736,
+     "length": 397440,
+     "dtype": "uint16",
+     "shape": [
+      24,
+      2760,
+      3
+     ]
+    },
+    "alpha": {
+     "offset": 4314176,
+     "length": 66240,
+     "dtype": "uint8",
+     "shape": [
+      24,
+      2760
+     ]
+    },
+    "color0": {
+     "offset": 4380416,
+     "length": 8280,
+     "dtype": "uint8",
+     "shape": [
+      2760,
+      3
+     ]
+    },
+    "lum": {
+     "offset": 4388696,
+     "length": 66240,
+     "dtype": "uint8",
+     "shape": [
+      24,
+      2760
+     ]
+    }
+   },
+   "keyframe_map": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    19,
+    22,
+    24,
+    27,
+    29,
+    32,
+    34,
+    37,
+    39,
+    41,
+    44,
+    46,
+    49,
+    51,
+    54,
+    56
+   ]
+  }
+ ]
+}
